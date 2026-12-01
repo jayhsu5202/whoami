@@ -7,10 +7,23 @@
 [繁體中文](README.md) ｜ [See an example profile](assets/example-profile.md) ｜ [Changelog](CHANGELOG.md)
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![version](https://img.shields.io/badge/version-0.1.0-green)
+![version](https://img.shields.io/badge/version-0.1.1-green)
 ![works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Claude.ai%20%7C%20ChatGPT%20%7C%20Gemini-d97757)
 
 ---
+
+## One-line install
+
+Copy this into your AI agent (Claude Code, Cursor, Codex — any of them) and it will put the skill in the right place:
+
+> Install this Claude skill: `git clone https://github.com/jayhsu5202/whoami.git ~/.claude/skills/whoami`
+> Then verify `~/.claude/skills/whoami/SKILL.md` exists and tell me how to start.
+
+Or just paste the link on its own:
+
+```
+https://github.com/jayhsu5202/whoami
+```
 
 ## The problem
 
@@ -22,18 +35,18 @@ Generic advice isn't wrong. It's just written for someone else.
 
 Two files.
 
-**`profile.md`** — the full record. Six sections plus an evidence appendix, where every line points back to something you actually said.
+**`profile.md`** — the full record. It opens with a judgement summary, then six sections plus an evidence appendix, where every line points back to something you actually said.
 
 ```markdown
+## 0. Judgement summary
+
+- **Execution depends entirely on external structure; the "planning" only holds at intent level.** `#E12` `#E13` `#E16`
+  - > what this means for advice: anything built on self-discipline or habit-forming will fail here. Only features that supply an external deadline will work.
+
 ## 3. Resources & constraints
 
 - **Time**: 35h/week contracting, max 8h more for content `[confirmed]` `#E6`
 - **Hard limits**: cannot appear on camera; no rush jobs (kids at night) `[confirmed]` `#E10`
-
-## 5. How you work
-
-- **Under pressure**: parks it, then produces in one dense burst near the deadline `[inferred]` `#E12` `#E13`
-  - > reasoning: two independent accounts describe "only starting when it's close"
 ```
 
 **`profile.lite.md`** — about 40 lines, no evidence, no real names. This is the one you paste into whatever AI you're using today.

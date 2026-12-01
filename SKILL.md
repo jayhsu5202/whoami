@@ -1,6 +1,6 @@
 ---
 name: whoami
-version: 0.1.0
+version: 0.1.1
 description: Builds a portable, evidence-backed profile of the user through a guided interview, saved as profile.md — a self-describing Markdown file that any AI can read to tailor its advice to the user's real goals, constraints and preferences. Every claim cites the user's own words; inferences stay labeled and are never upgraded into personality types. Use when the user says "get to know me", "build my profile", "update my profile", "interview me", "about me file", or asks for planning or advice that should fit their context. 觸發：了解我、認識我、訪談我、幫我建檔、自我探索、更新我的檔案、把我研究一下、先讀我的檔案。
 ---
 
@@ -48,6 +48,31 @@ description: Builds a portable, evidence-backed profile of the user through a gu
 - 欄位**標題**跟著檔案語言翻譯；結構**標記**（`[確認]` `[推論]` `?`、`更新:YYYY-MM`）不翻譯 — 它們是給 AI 讀的語法，不是給人讀的字。中文檔案用中文標記，英文檔案用 `[confirmed]` `[inferred]` `?`，但同一份檔案內必須一致。
 - **換語言不要開第二份檔案。** 就地改寫，在變更紀錄補一行「2026-12 改以 English 撰寫」。兩份檔案 = 兩份真相 = 一定不同步。
 - 輸出到別的 AI 時，`profile.md` 開頭那句讀法說明本來就是「請用我提問的語言回覆」，所以檔案是中文也不影響。
+
+## 判讀層（最重要的一段）
+
+檔案不能只記錄，還要**把記錄接起來變成判斷**。這是整份文件最值錢的部分，也是最容易被跳過的部分。
+
+寫檔時，必須產出一節「判讀摘要」，每條包含三件事：
+
+1. **一句結論** — 從多筆證據交叉得出的判斷，不是新事實。
+2. **來源編號** — 至少兩個 `#E`，全部列出，讓讀的人能回查。
+3. **對建議的意義** — 這句話會怎麼改變 AI 給建議的方式。
+
+範例：
+
+```markdown
+- **執行完全依賴外部結構。** 「計劃性」在意圖層成立，在執行層不成立。
+  `#E12` `#E13` `#E16`
+  - > 對建議的意義：任何「靠自律」「養成習慣」的方案對他無效；能提供外部截止日的才有效。
+```
+
+四條規則：
+
+- **不得引入新資訊。** 判讀只能重組已存在的 E#，不能補充沒問過的事。
+- **湊不出來就少寫。** 只有一筆證據時不成立；寧可只有一條判讀，也不要硬湊五條。
+- **優先處理矛盾。** 兩筆互相衝突的證據，通常是最有價值的那一條判讀。
+- **與原文衝突時以原文為準。** 讀檔的 AI 若發現判讀與下方欄位不符，採用欄位。
 
 ## 建檔節奏
 

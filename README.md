@@ -7,10 +7,23 @@
 [English](README.en.md) ｜ [看一份填好的範例](assets/example-profile.md) ｜ [變更紀錄](CHANGELOG.md)
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![version](https://img.shields.io/badge/version-0.1.0-green)
+![version](https://img.shields.io/badge/version-0.1.1-green)
 ![works with](https://img.shields.io/badge/%E9%81%A9%E7%94%A8-Claude%20Code%20%7C%20Claude.ai%20%7C%20ChatGPT%20%7C%20Gemini-d97757)
 
 ---
+
+## 一行裝好
+
+把下面這段複製，貼給你的 AI 代理（Claude Code、Cursor、Codex 都可以），它會自己裝到對的位置：
+
+> 幫我安裝這個 Claude skill：`git clone https://github.com/jayhsu5202/whoami.git ~/.claude/skills/whoami`
+> 裝好後確認 `~/.claude/skills/whoami/SKILL.md` 存在，然後告訴我怎麼開始。
+
+連字都不想打，就只丟這一條連結：
+
+```
+https://github.com/jayhsu5202/whoami
+```
 
 ## 問題在哪
 
@@ -22,21 +35,34 @@
 
 兩個檔案。
 
-**`profile.md`** —— 完整版。六個區塊加一份證據附錄，每一行都指回你真正說過的話。
+**`profile.md`** —— 完整版。開頭是判讀摘要，後面六個區塊加一份證據附錄，每一行都指回你真正說過的話。
 
 ```markdown
+## 0. 判讀摘要
+
+- **執行完全依賴外部結構，「計劃性」只在意圖層成立。** `#E12` `#E13` `#E16`
+  - > 對建議的意義：任何「靠自律」「養成習慣」的方案對他無效；能提供外部截止日的才有效。
+
 ## 3. 資源與限制
 
 - **可投入時間**：接案 35 小時／週，自媒體最多再 8 小時 `[確認]` `#E6`
 - **硬限制**：不能露臉；不接急件（晚上要顧小孩）`[確認]` `#E10`
-
-## 5. 工作方式
-
-- **壓力反應**：先擱著，接近截止日才密集產出 `[推論]` `#E12` `#E13`
-  - > 推理：兩次獨立敘述都出現「時間快到才動手」
 ```
 
 **`profile.lite.md`** —— 約 40 行，沒有證據、沒有真名。這是你平常貼給 AI 用的那份。
+
+## 怎麼用：貼哪一份
+
+| 情境 | 給什麼 |
+|---|---|
+| 平常問 AI、要規劃、要建議 | `profile.lite.md`（約 40 行，開頭已寫好怎麼讀它） |
+| 要 AI 更精確、你想能核對 | `profile.md`（判讀摘要 + 證據附錄） |
+| 只想分享一部分 | 只貼相關區塊，保留開頭那幾行讀法說明 |
+| 要 AI 幫你建檔或更新檔案 | 什麼都不用貼，直接叫它用這個技能 |
+
+貼的時候不必加解釋，檔案開頭已經寫好「給讀到這份檔案的 AI」。想更精準，補一句：
+
+> 先告訴我：這份檔案裡哪些資訊你用得上、哪些缺了會影響品質，再開始。
 
 ## 安裝
 
