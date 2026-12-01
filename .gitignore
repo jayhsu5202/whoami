@@ -1,0 +1,17 @@
+# Your own profile — never commit it
+profile.md
+profile.lite.md
+profile.private.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/
+
+# Build artifacts
+*.zip
+dist/
