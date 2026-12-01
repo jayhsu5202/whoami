@@ -1,44 +1,44 @@
 # whoami
 
-**Every AI you talk to meets you for the first time.**
+**你跟每個 AI，都從自我介紹開始。**
 
-`whoami` is a Claude skill that interviews you once — about ten minutes, five questions to start — and writes a portable Markdown profile that any model can read. From then on, the advice you get is written for *you*: your hours, your constraints, your blind spots.
+`whoami` 是一個 Claude skill：訪談你一次——十分鐘、五個問題起步——寫出一份可攜的 Markdown 個人檔案。之後任何模型讀了它，給的建議就是寫給**你**的：你的時數、你的限制、你的盲點。
 
-[繁體中文](README.zh-TW.md) ｜ [See an example profile](assets/example-profile.md) ｜ [Changelog](CHANGELOG.md)
+[English](README.en.md) ｜ [看一份填好的範例](assets/example-profile.md) ｜ [變更紀錄](CHANGELOG.md)
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![version](https://img.shields.io/badge/version-0.1.0-green)
-![works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Claude.ai%20%7C%20ChatGPT%20%7C%20Gemini-d97757)
+![works with](https://img.shields.io/badge/%E9%81%A9%E7%94%A8-Claude%20Code%20%7C%20Claude.ai%20%7C%20ChatGPT%20%7C%20Gemini-d97757)
 
 ---
 
-## The problem
+## 問題在哪
 
-You've explained yourself to a new chat window a hundred times. And even when you do, the answer comes back generic — because the model doesn't know that you can only spare eight hours a week, that you won't put your face on camera, and that you close the tab at the words *"build your personal brand."*
+你已經跟新的聊天視窗自我介紹過一百次了。而且就算做了，回來的答案還是通用的——因為模型不知道你一週只能擠出八小時、不願意露臉、看到「建立個人品牌」五個字就關掉分頁。
 
-Generic advice isn't wrong. It's just written for someone else.
+通用建議不是錯，只是寫給別人看的。
 
-## What you get
+## 你會拿到什麼
 
-Two files.
+兩個檔案。
 
-**`profile.md`** — the full record. Six sections plus an evidence appendix, where every line points back to something you actually said.
+**`profile.md`** —— 完整版。六個區塊加一份證據附錄，每一行都指回你真正說過的話。
 
 ```markdown
-## 3. Resources & constraints
+## 3. 資源與限制
 
-- **Time**: 35h/week contracting, max 8h more for content `[confirmed]` `#E6`
-- **Hard limits**: cannot appear on camera; no rush jobs (kids at night) `[confirmed]` `#E10`
+- **可投入時間**：接案 35 小時／週，自媒體最多再 8 小時 `[確認]` `#E6`
+- **硬限制**：不能露臉；不接急件（晚上要顧小孩）`[確認]` `#E10`
 
-## 5. How you work
+## 5. 工作方式
 
-- **Under pressure**: parks it, then produces in one dense burst near the deadline `[inferred]` `#E12` `#E13`
-  - > reasoning: two independent accounts describe "only starting when it's close"
+- **壓力反應**：先擱著，接近截止日才密集產出 `[推論]` `#E12` `#E13`
+  - > 推理：兩次獨立敘述都出現「時間快到才動手」
 ```
 
-**`profile.lite.md`** — about 40 lines, no evidence, no real names. This is the one you paste into whatever AI you're using today.
+**`profile.lite.md`** —— 約 40 行，沒有證據、沒有真名。這是你平常貼給 AI 用的那份。
 
-## Install
+## 安裝
 
 ### Claude Code
 
@@ -46,92 +46,92 @@ Two files.
 git clone https://github.com/jayhsu5202/whoami.git ~/.claude/skills/whoami
 ```
 
-Open a new session, then type `/whoami` — or just say *"get to know me."*
+開一個新的 session，然後打 `/whoami`，或直接說「了解我」。
 
-### Claude.ai, ChatGPT, Gemini
+### Claude.ai、ChatGPT、Gemini
 
-None of these load the `SKILL.md` format, but the content is plain text and every platform has an equivalent slot.
+這些平台不載入 `SKILL.md` 格式，但內容是純文字，每個平台都有等價的位置。
 
-| Platform | Where the rules go | Where the profile goes |
+| 平台 | 規則放哪 | 檔案放哪 |
 |---|---|---|
-| Claude.ai | Project instructions (or Skills, if your plan has it) | Upload as a project file |
-| ChatGPT | Project → Instructions, or a Custom GPT | Upload as a project file |
-| Gemini | A Gem's instructions | Attach to the Gem |
-| Anything else | Top of the conversation | Paste when relevant |
+| Claude.ai | Project instructions（方案有 Skills 就用 Skills） | 上傳成 project 檔案 |
+| ChatGPT | Project → Instructions，或做成 Custom GPT | 上傳成 project 檔案 |
+| Gemini | Gem 的指示欄位 | 附加到該 Gem |
+| 其他 | 貼在對話開頭 | 需要時再貼 |
 
-Outside Claude Code you need exactly two files: `SKILL.md` (the rules) and `profile.md` (your data). Don't hand over the whole folder.
+在 Claude Code 之外，你只需要兩個檔案：`SKILL.md`（規則）和 `profile.md`（你的資料）。不要把整個資料夾丟給它。
 
-## How it works
+## 怎麼運作
 
-**Three modes.** It picks one before doing anything:
+**三種模式。** 動手之前先判斷自己在哪一種：
 
-| Mode | When | What happens |
+| 模式 | 何時 | 做什麼 |
 |---|---|---|
-| `build` | No profile yet | Guided interview |
-| `update` | Something new surfaces mid-task | Writes it back, one line of confirmation, keeps going |
-| `apply` | You want planning or advice | Reads the profile, then answers |
+| `build` | 還沒有檔案 | 引導式訪談 |
+| `update` | 任務進行中冒出檔案沒有的資訊 | 就地寫回，一行回報，繼續原本的任務 |
+| `apply` | 你要規劃或建議 | 讀檔，再回答 |
 
-**Three depths.** You can stop at any of them.
+**三種深度。** 任何一層都可以停。
 
 ```
-L0   5 questions, ~10 minutes   → a usable lite profile
-L1   2–3 questions per section  → roughly 70% complete, can span sessions
-L2   deep dive on one topic     → only when a real task pulls it
+L0   5 題，約 10 分鐘      → 產出可用的精簡版
+L1   每區 2–3 題           → 約 70% 完整，可分多次、跨 session
+L2   單一主題深挖          → 只在有具體任務拉動時做
 ```
 
-L0 is the whole point. It has to produce something useful fast, or nobody finishes.
+L0 是整件事的重點。它必須快速產出有用的東西，否則沒有人會填完。
 
-## The two rules that make it different
+## 讓它不一樣的兩條規則
 
-Most "about me" documents are written *for* you, by a model, from a vague sense of who you seem like. That's how you end up with a paragraph that sounds right and is entirely invented.
+大多數「關於我」的文件，是模型根據「你看起來像什麼樣的人」幫你寫的。結果就是一段讀起來很順、但完全是編出來的話。
 
-`whoami` enforces two rules instead.
+`whoami` 改強制執行兩條規則。
 
-**1. Nothing exists without a source.**
+**一、沒有來源的句子不存在。**
 
-Every line carries an evidence number pointing at a verbatim quote, a pasted document, or a test you actually took.
+每一行都帶證據編號，指向一句原話、一份貼上的文件、或你實際做過的測驗。
 
 ```markdown
-- **Decision-making**: medium-slow; wants two or three precedents first `[confirmed]` `#E12`
+- **決策**：中等偏慢；要看到 2–3 個案例才敢定 `[確認]` `#E12`
 ```
 
-If a line can't point at an `#E`, it gets deleted — not softened, not marked "maybe." Deleted.
+指不到 `#E` 的行，直接刪掉——不是軟化、不是標「可能」。就是刪掉。
 
-**2. Inferences never cross from behavior to type.**
+**二、推論不得從行為層跳到類型層。**
 
-| Allowed | Forbidden |
+| 允許 | 禁止 |
 |---|---|
-| "Tends to defer when information is thin" | "You are introverted" |
-| "Dislikes committing before the data is in" | "You are an INTJ" |
+| 「資訊不足時傾向暫緩」 | 「你是內向型」 |
+| 「被要求在資訊不全時表態會不舒服」 | 「你是 INTJ」 |
 
-Type labels only enter the profile if *you* took the test and reported the result. Even then they're recorded as a test result — with the date, your own accuracy rating, and any contradicting evidence. A model that reads "INTJ" starts telling you about your inner life. A model that reads *"took the test in 2025-11, rated it 6/10, said the planning part was wrong"* doesn't.
+類型標籤只有在**你自己**做過測驗並回報結果時才會進檔案，而且是以「測驗紀錄」的形式：施測日期、你自己的準確度評分、以及所有矛盾證據。讀到「INTJ」的模型會開始講你的內心世界；讀到「2025-11 做的，自評 6/10，覺得計劃性那項不準」的模型不會。
 
-## What it does not do
+## 它做不到什麼
 
-Honest limits, since the whole point is being trustworthy:
+誠實的界線，因為整件事的重點就是可信：
 
-- **Not a psychological assessment.** It records; it doesn't diagnose.
-- **It decays.** A profile untouched for a year is worse than none — it makes the next model confidently wrong. `update` mode exists for this; using it is on you.
-- **No measurement.** There's no way to A/B whether the advice improved. You'll feel like it did. That isn't evidence.
-- **The citation discipline costs you.** Citing every claim is more effort than free-associating. That's the trade.
+- **不是心理評量。** 它記錄，不診斷。
+- **它會腐壞。** 一年沒更新的檔案比沒有更糟——它會讓下一個模型自信地講錯。有 `update` 模式，但用不用在你自己。
+- **無法驗證成效。** 沒有辦法 A/B 測試「建議有沒有變好」。你會感覺有。那不是證據。
+- **證據制有成本。** 幫每句話找來源，比自由發揮累。這就是取捨。
 
-## Example
+## 範例
 
-[`assets/example-profile.md`](assets/example-profile.md) — a complete profile for a fictional freelance designer. It's the acceptance test: if your output looks like that, it worked. If it reads like a horoscope, it didn't.
+[`assets/example-profile.md`](assets/example-profile.md) —— 一份填好的完整檔案，主角是虛構的接案設計師。那是驗收標準：你的產出長這樣，代表技能有用；讀起來像星座運勢，代表沒有。
 
-## Files
+## 檔案結構
 
-| File | Purpose |
+| 檔案 | 用途 |
 |---|---|
-| `SKILL.md` | Entry point: modes, rules, interview protocol |
-| `references/schema.md` | Field definitions and confidence markers |
-| `references/evidence.md` | The evidence system and self-audit checklist |
-| `references/interview.md` | Question scripts and follow-up rules |
-| `references/handoff.md` | Handing the profile to another AI |
-| `assets/profile.template.md` | Full template |
-| `assets/profile.lite.template.md` | ~40-line template |
-| `assets/example-profile.md` | Filled example |
+| `SKILL.md` | 入口：模式、規則、訪談協定 |
+| `references/schema.md` | 欄位定義與信心標記 |
+| `references/evidence.md` | 證據制與寫檔前自檢 |
+| `references/interview.md` | 提問腳本與追問規則 |
+| `references/handoff.md` | 把檔案交給其他 AI |
+| `assets/profile.template.md` | 完整版模板 |
+| `assets/profile.lite.template.md` | 40 行精簡版模板 |
+| `assets/example-profile.md` | 填好的範例 |
 
-## License
+## 授權
 
-MIT — see [LICENSE](LICENSE).
+MIT，見 [LICENSE](LICENSE)。
