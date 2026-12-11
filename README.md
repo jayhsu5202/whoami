@@ -2,12 +2,12 @@
 
 **你跟每個 AI，都從自我介紹開始。**
 
-`whoami` 是一個 Claude skill：訪談你一次——十分鐘、五個問題起步——寫出一份可攜的 Markdown 個人檔案。之後任何模型讀了它，給的建議就是寫給**你**的：你的時數、你的限制、你的盲點。
+`whoami` 是一個 Claude skill：用訪談研究你——五個問題起步，題數不限、跳過之後補、做到一半下次接續——寫出一份可攜、滾動更新的 Markdown 個人檔案。之後任何模型讀了它，給的建議就是寫給**你**的：你的時數、你的限制、你的技能能賣什麼、你的盲點。
 
 [English](README.en.md) ｜ [看一份填好的範例](assets/example-profile.md) ｜ [變更紀錄](CHANGELOG.md)
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![version](https://img.shields.io/badge/version-0.1.1-green)
+![version](https://img.shields.io/badge/version-0.2.0-green)
 ![works with](https://img.shields.io/badge/%E9%81%A9%E7%94%A8-Claude%20Code%20%7C%20Claude.ai%20%7C%20ChatGPT%20%7C%20Gemini-d97757)
 
 ---
@@ -33,9 +33,9 @@ https://github.com/jayhsu5202/whoami
 
 ## 你會拿到什麼
 
-兩個檔案。
+三個檔案。
 
-**`profile.md`** —— 完整版。開頭是判讀摘要，後面六個區塊加一份證據附錄，每一行都指回你真正說過的話。
+**`profile.md`** —— 完整版，真相來源。開頭是判讀摘要，後面九個區塊（現在／目標／資源／能力／資產與變現／工作方式／表達／測驗／未整理素材）加一份證據附錄，每一行都指回你真正說過的話。
 
 ```markdown
 ## 0. 判讀摘要
@@ -49,7 +49,9 @@ https://github.com/jayhsu5202/whoami
 - **硬限制**：不能露臉；不接急件（晚上要顧小孩）`[確認]` `#E10`
 ```
 
-**`profile.lite.md`** —— 約 40 行，沒有證據、沒有真名。這是你平常貼給 AI 用的那份。
+**`profile.lite.md`** —— 由完整版產生的約 40 行精簡版，沒有證據、沒有真名。這是你平常貼給 AI 用的那份；兩份不一致以完整版為準。
+
+**`profile.private.md`** —— 真名、財務、健康等敏感資料，只放本地，不要外流。
 
 ## 怎麼用：貼哪一份
 
@@ -85,7 +87,7 @@ git clone https://github.com/jayhsu5202/whoami.git ~/.claude/skills/whoami
 | Gemini | Gem 的指示欄位 | 附加到該 Gem |
 | 其他 | 貼在對話開頭 | 需要時再貼 |
 
-在 Claude Code 之外，你只需要兩個檔案：`SKILL.md`（規則）和 `profile.md`（你的資料）。不要把整個資料夾丟給它。
+在 Claude Code 之外分兩種：只貼給 AI 看，用 `profile.lite.md` 就夠；要別的 AI **接續更新**，整包帶走——`SKILL.md`＋`references/`＋`assets/`＋`profile.md`。只給 SKILL.md 規則會殘廢一半，欄位定義與證據制都在 references 裡。
 
 ## 怎麼運作
 
@@ -101,8 +103,10 @@ git clone https://github.com/jayhsu5202/whoami.git ~/.claude/skills/whoami
 
 ```
 L0   5 題，約 10 分鐘      → 產出可用的精簡版
-L1   每區 2–3 題           → 約 70% 完整，可分多次、跨 session
+L1   各區補齊              → 含資產與變現、MBTI 測驗（可選）；可分多次、跨 session、跨工具接續
 L2   單一主題深挖          → 只在有具體任務拉動時做
+
+題數不限、跳過待補、滾動更新：答多少記多少，檔案永遠是目前答到的版本。
 ```
 
 L0 是整件事的重點。它必須快速產出有用的東西，否則沒有人會填完。
@@ -130,13 +134,13 @@ L0 是整件事的重點。它必須快速產出有用的東西，否則沒有�
 | 「資訊不足時傾向暫緩」 | 「你是內向型」 |
 | 「被要求在資訊不全時表態會不舒服」 | 「你是 INTJ」 |
 
-類型標籤只有在**你自己**做過測驗並回報結果時才會進檔案，而且是以「測驗紀錄」的形式：施測日期、你自己的準確度評分、以及所有矛盾證據。讀到「INTJ」的模型會開始講你的內心世界；讀到「2025-11 做的，自評 6/10，覺得計劃性那項不準」的模型不會。
+類型標籤只有在實際施測後才會進檔案——可以貼你做過的結果，也可以讓技能用免費的 OEJTS 量表幫你測（32 題，可分次答）。記錄的是「測驗紀錄」：分數與強弱、施測日期、你自己的準確度評分、支持與矛盾證據。讀到「INTJ」的模型會開始講你的內心世界；讀到「2025-11 做的，自評 6/10，覺得計劃性那項不準」的模型不會。
 
 ## 它做不到什麼
 
 誠實的界線，因為整件事的重點就是可信：
 
-- **不是心理評量。** 它記錄，不診斷。
+- **人格測驗是偏好參考，不是診斷。** 分數接近中間會標不確定，不硬判型；標籤不能拿來推論你沒說過的特質。
 - **它會腐壞。** 一年沒更新的檔案比沒有更糟——它會讓下一個模型自信地講錯。有 `update` 模式，但用不用在你自己。
 - **無法驗證成效。** 沒有辦法 A/B 測試「建議有沒有變好」。你會感覺有。那不是證據。
 - **證據制有成本。** 幫每句話找來源，比自由發揮累。這就是取捨。
@@ -153,11 +157,13 @@ L0 是整件事的重點。它必須快速產出有用的東西，否則沒有�
 | `references/schema.md` | 欄位定義與信心標記 |
 | `references/evidence.md` | 證據制與寫檔前自檢 |
 | `references/interview.md` | 提問腳本與追問規則 |
-| `references/handoff.md` | 把檔案交給其他 AI |
+| `references/mbti.md` | MBTI（OEJTS）施測流程與計分 |
+| `references/handoff.md` | 把檔案交給其他 AI、打包搬移 |
 | `assets/profile.template.md` | 完整版模板 |
 | `assets/profile.lite.template.md` | 40 行精簡版模板 |
+| `assets/profile.private.template.md` | 私密版模板（不外流） |
 | `assets/example-profile.md` | 填好的範例 |
 
 ## 授權
 
-MIT，見 [LICENSE](LICENSE)。
+MIT，見 [LICENSE](LICENSE)。例外：OEJTS 測驗題目為 CC BY-NC-SA 4.0，本倉庫不收錄題目全文，只引用來源連結，見 `references/mbti.md`。

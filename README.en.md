@@ -2,12 +2,12 @@
 
 **Every AI you talk to meets you for the first time.**
 
-`whoami` is a Claude skill that interviews you once — about ten minutes, five questions to start — and writes a portable Markdown profile that any model can read. From then on, the advice you get is written for *you*: your hours, your constraints, your blind spots.
+`whoami` is a Claude skill that researches you through an interview — five questions to start, no question limit, skip now and fill in later, pause and resume anytime — and writes a portable, rolling-updated Markdown profile that any model can read. From then on, the advice you get is written for *you*: your hours, your constraints, what your skills can sell, your blind spots.
 
 [繁體中文](README.md) ｜ [See an example profile](assets/example-profile.md) ｜ [Changelog](CHANGELOG.md)
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![version](https://img.shields.io/badge/version-0.1.1-green)
+![version](https://img.shields.io/badge/version-0.2.0-green)
 ![works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Claude.ai%20%7C%20ChatGPT%20%7C%20Gemini-d97757)
 
 ---
@@ -33,9 +33,9 @@ Generic advice isn't wrong. It's just written for someone else.
 
 ## What you get
 
-Two files.
+Three files.
 
-**`profile.md`** — the full record. It opens with a judgement summary, then six sections plus an evidence appendix, where every line points back to something you actually said.
+**`profile.md`** — the full record and source of truth. It opens with a judgement summary, then nine sections (now / goals / resources / abilities / assets & monetization / work style / expression / tests / unsorted) plus an evidence appendix, where every line points back to something you actually said.
 
 ```markdown
 ## 0. Judgement summary
@@ -49,7 +49,9 @@ Two files.
 - **Hard limits**: cannot appear on camera; no rush jobs (kids at night) `[confirmed]` `#E10`
 ```
 
-**`profile.lite.md`** — about 40 lines, no evidence, no real names. This is the one you paste into whatever AI you're using today.
+**`profile.lite.md`** — about 40 lines generated from the full profile, no evidence, no real names. This is the one you paste into whatever AI you're using today; if the two disagree, the full profile wins.
+
+**`profile.private.md`** — real names, finances, health. Local only, never share.
 
 ## Install
 
@@ -72,7 +74,7 @@ None of these load the `SKILL.md` format, but the content is plain text and ever
 | Gemini | A Gem's instructions | Attach to the Gem |
 | Anything else | Top of the conversation | Paste when relevant |
 
-Outside Claude Code you need exactly two files: `SKILL.md` (the rules) and `profile.md` (your data). Don't hand over the whole folder.
+Outside Claude Code there are two cases: to just let an AI read it, `profile.lite.md` is enough; to have another AI **continue updating** it, take the whole package — `SKILL.md` + `references/` + `assets/` + `profile.md`. `SKILL.md` alone is half a skill; the schema and evidence rules live in `references/`.
 
 ## How it works
 
@@ -88,8 +90,10 @@ Outside Claude Code you need exactly two files: `SKILL.md` (the rules) and `prof
 
 ```
 L0   5 questions, ~10 minutes   → a usable lite profile
-L1   2–3 questions per section  → roughly 70% complete, can span sessions
+L1   fill in each section       → incl. assets & monetization and an optional MBTI test; spans sessions and tools
 L2   deep dive on one topic     → only when a real task pulls it
+
+No question limit, skip-and-fill-later, rolling updates: the profile is always the version you've answered so far.
 ```
 
 L0 is the whole point. It has to produce something useful fast, or nobody finishes.
@@ -117,13 +121,13 @@ If a line can't point at an `#E`, it gets deleted — not softened, not marked "
 | "Tends to defer when information is thin" | "You are introverted" |
 | "Dislikes committing before the data is in" | "You are an INTJ" |
 
-Type labels only enter the profile if *you* took the test and reported the result. Even then they're recorded as a test result — with the date, your own accuracy rating, and any contradicting evidence. A model that reads "INTJ" starts telling you about your inner life. A model that reads *"took the test in 2025-11, rated it 6/10, said the planning part was wrong"* doesn't.
+Type labels only enter the profile after an actual test — paste a result you already have, or let the skill run the free OEJTS scale (32 items, can be split across sittings). It's recorded as a test result: scores and strength, date, your own accuracy rating, supporting and contradicting evidence. A model that reads "INTJ" starts telling you about your inner life. A model that reads *"took the test in 2025-11, rated it 6/10, said the planning part was wrong"* doesn't.
 
 ## What it does not do
 
 Honest limits, since the whole point is being trustworthy:
 
-- **Not a psychological assessment.** It records; it doesn't diagnose.
+- **Personality tests are a preference reference, not a diagnosis.** Near-midpoint scores are marked uncertain instead of forcing a letter; labels never license inferences about traits you never mentioned.
 - **It decays.** A profile untouched for a year is worse than none — it makes the next model confidently wrong. `update` mode exists for this; using it is on you.
 - **No measurement.** There's no way to A/B whether the advice improved. You'll feel like it did. That isn't evidence.
 - **The citation discipline costs you.** Citing every claim is more effort than free-associating. That's the trade.
@@ -140,11 +144,13 @@ Honest limits, since the whole point is being trustworthy:
 | `references/schema.md` | Field definitions and confidence markers |
 | `references/evidence.md` | The evidence system and self-audit checklist |
 | `references/interview.md` | Question scripts and follow-up rules |
-| `references/handoff.md` | Handing the profile to another AI |
+| `references/mbti.md` | MBTI (OEJTS) administration and scoring |
+| `references/handoff.md` | Handing the profile to another AI, packaging |
 | `assets/profile.template.md` | Full template |
 | `assets/profile.lite.template.md` | ~40-line template |
+| `assets/profile.private.template.md` | Private template (never share) |
 | `assets/example-profile.md` | Filled example |
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Exception: OEJTS test items are CC BY-NC-SA 4.0 and are not included in this repo; only the source link is referenced. See `references/mbti.md`.

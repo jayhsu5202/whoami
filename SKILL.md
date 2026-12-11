@@ -1,7 +1,7 @@
 ---
 name: whoami
-version: 0.1.1
-description: Builds a portable, evidence-backed profile of the user through a guided interview, saved as profile.md — a self-describing Markdown file that any AI can read to tailor its advice to the user's real goals, constraints and preferences. Every claim cites the user's own words; inferences stay labeled and are never upgraded into personality types. Use when the user says "get to know me", "build my profile", "update my profile", "interview me", "about me file", or asks for planning or advice that should fit their context. 觸發：了解我、認識我、訪談我、幫我建檔、自我探索、更新我的檔案、把我研究一下、先讀我的檔案。
+version: 0.2.0
+description: Builds a portable, evidence-backed profile of the user through a guided interview, saved as profile.md — a self-describing Markdown file that any AI can read to tailor its advice to the user's real goals, constraints and preferences. Every claim cites the user's own words; inferences stay labeled; personality-test results are recorded as preference references with scores and behavioral evidence, never as diagnoses. Use when the user says "get to know me", "build my profile", "update my profile", "interview me", "about me file", or asks for planning or advice that should fit their context. 觸發：了解我、認識我、訪談我、幫我建檔、自我探索、更新我的檔案、把我研究一下、先讀我的檔案。
 ---
 
 # whoami — 個人檔案：建檔、補完、套用
@@ -9,7 +9,8 @@ description: Builds a portable, evidence-backed profile of the user through a gu
 ## 產物是一個檔案，不是一段對話
 
 - `profile.md` — 使用者的研究檔案，含欄位、信心標記與原話證據。這是真相來源。
-- `profile.lite.md` — 從上面裁出約 40 行的精簡版。平常貼給 AI 用這個。
+- `profile.lite.md` — 從 `profile.md` 產生的約 40 行精簡版。平常貼給 AI 用這個。兩份日期不一致時，**以 `profile.md` 為準**，lite 要重新產生。
+- `profile.private.md` — 真名、公司、客戶、財務、健康等敏感資料。只放本地，**不要外流**。模板見 `assets/profile.private.template.md`。
 
 對話只是採集手段。檔案才是資產；訪談隨時可以中斷、可以改天續。
 
@@ -23,19 +24,19 @@ description: Builds a portable, evidence-backed profile of the user through a gu
 | **update** | 已有檔案，使用者在對話中揭露了檔案沒有、且與當前任務相關的資訊 | 就地寫回，不中斷任務，一行回報 |
 | **apply** | 已有檔案，使用者要規劃 / 建議 / 決策 | 讀檔 → 套用 → 產出 |
 
-沒有檔案又要 apply：**不要**停下來做完整訪談。用 L0 五題（約 10 分鐘）建到可用，再回到原本的任務。
+沒有檔案又要 apply：**不要**停下來做完整訪談。先問 L0 五題（約 10 分鐘）建到可用，再回到原本的任務；答不完的標 `?` 待補，之後滾動補齊。
 
 ## 鐵則
 
-1. **一輪一個主題，上限兩題。** 不倒問卷、不列選項、不在同一則訊息問五件事。
+1. **題數不限，使用者決定節奏。** 一次可以問一題，也可以一次給一組題；使用者可以跳過、之後補答、做到一半下次接續。答多少記多少，缺的標 `?` 進「待補」。不要因為想問完就逼答，也不要因為怕問太多就停在半成品不寫檔。
 2. **能推論就不要問。** 先說「我從 X 和 Y 猜你是 Z，對嗎？」，讓對方用一個字修正。修正比作答便宜十倍。
 3. **先取材，後訪談。** 開場先要現成資料：自介、履歷、作品、社群帳號、以前跟 AI 的對話、測驗結果。有料就 draft-first — 先寫草稿讓他改。
-4. **跳過 = 標 `?`，不是失敗。** 缺口留著，等相關任務出現時再回頭問。
-5. **每 3–5 輪寫檔一次**，並用一行回報改了什麼。不要攢到最後。
+4. **跳過 = 標 `?` 待補，不是失敗。** 缺口留著，下次接續或相關任務出現時再補問；同一題被跳過兩次就先擱著，不要一直回頭問。
+5. **滾動寫檔。** 每答完一組、或使用者說停、或對話可能中斷時就寫檔，並用一行回報改了什麼。不要攢到最後——中斷就遺失的記錄等於沒記。
 6. **只描述行為，不下診斷。**「你在資訊不足時傾向先拖著」可以；「你有拖延型人格」不行。
 7. **矛盾攤開，不裁判。**「這兩件事放一起有點張力，哪個更接近現在的你？」
 8. **預設可公開。** 這份檔案會被貼進各種 AI。本名、公司、客戶、財務用代稱或模糊化，除非使用者明確要求寫實。
-9. **人格標籤是索引，不是結論。** MBTI / 九型只記在「框架」區，且必須附行為證據；不得用標籤代替描述，也不得由標籤反推使用者沒說過的事。
+9. **人格標籤是索引，不是結論。** MBTI 等測驗可以主動施測（見 `references/mbti.md`），結果記在第 8 區：四字母＋四維度分數＋自評＋行為證據。它是人格偏好參考，不是診斷；不得用標籤代替描述，也不得由標籤反推使用者沒說過的事。
 10. **明講可以停。** 開場就要說「隨時說停，我就把現有的寫成檔案」。使用者怕囉嗦，這句話要早點講。
 
 ## 語言
@@ -78,11 +79,32 @@ description: Builds a portable, evidence-backed profile of the user through a gu
 
 ```
 L0  5 題           → 產出可用的 lite 版（到這裡就已經有價值，隨時可停）
-L1  每區 2–3 題    → 補到約 70%（可分多次、跨 session）
+L1  各區補齊       → 含資產與變現區、MBTI 模組（可選）；可分多次、跨 session、跨工具接續
 L2  特定主題深挖   → 只在有具體任務要解時做，由任務拉動
 ```
 
+題數不限、跳過待補、滾動更新：檔案永遠是「目前答到的版本」，不是「答完才成立」。
+
 預設從 L0 開始。**不要**主動往 L2 推進，除非使用者帶著任務來。
+
+## apply：變現流程
+
+使用者要社群經營、變現、適合什麼工作這類規劃時，不要只給通用建議，走這個流程：
+
+1. **讀檔**：先讀判讀摘要、資產與變現區（第 5 區）、能力與證據、硬限制；有 MBTI 結果時一併讀第 8 區。
+2. **配對**：把「技能（熟練度＋證據）× 受眾需求 × 現有渠道資產」交叉，找出能賣的交集。MBTI 只決定**用什麼方式賣**（露臉直播或幕後文字、實作教學或觀念分析、邏輯說服或故事共鳴、固定排程或靈感型發布），不決定什麼技能值錢。
+3. **給 2–3 條路徑**：每條寫清賣什麼、賣給誰、走哪個渠道、定價依據、要投入的時間與錢、主要風險。
+4. **缺口先問**：受眾、定價、過去收入、渠道數據缺了會影響判斷的，先標 `?` 問使用者，不要自己假設市場。
+5. **不賣清單與硬限制是硬邊界**：路徑撞到就剔除，不要繞過去包裝。
+
+## 打包與搬移（換 AI 工具時）
+
+整包帶走才不會殘廢。打包清單：
+
+- 技能本體：`SKILL.md` ＋ `references/` 全部 ＋ `assets/` 全部
+- 個人資料：`profile.md`（真相來源）＋ `profile.lite.md`；`profile.private.md` 只在自己信任的本地工具之間搬，不要貼到公開或免費聊天視窗
+- 只貼給 AI 看、不要它更新時：只給 `profile.lite.md` 就夠
+- 要別的 AI 接續更新時：給整包技能＋`profile.md`，並叫它先讀檔頭版本戳與「待補」，從缺口接續，不要重問已答過的
 
 ## 檔案位置
 
@@ -93,8 +115,12 @@ L2  特定主題深挖   → 只在有具體任務要解時做，由任務拉動
 
 ## 參考檔
 
-- `references/schema.md` — 六大區塊的欄位定義、信心標記規則
-- `references/interview.md` — 提問腳本、追問規則、修正型問法
-- `references/handoff.md` — 把檔案交給其他 AI 時怎麼講
+- `references/schema.md` — 區塊與欄位定義、信心標記、完整度算法、過期與清理規則
+- `references/evidence.md` — 證據制本體：編號、防撞、推論對帳、寫檔前自檢。**寫檔前必讀**
+- `references/interview.md` — 提問腳本、追問規則、修正型問法、滾動補答
+- `references/mbti.md` — MBTI（OEJTS）施測流程、計分公式、記錄與防腦補規則
+- `references/handoff.md` — 把檔案交給其他 AI、打包搬移、副本裁決
 - `assets/profile.template.md` — 完整版模板
 - `assets/profile.lite.template.md` — 精簡版模板
+- `assets/profile.private.template.md` — 私密版模板（不外流）
+- `assets/example-profile.md` — 填好的範例
