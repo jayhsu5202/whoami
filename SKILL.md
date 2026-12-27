@@ -1,6 +1,7 @@
 ---
 name: whoami
-version: 0.2.0
+metadata:
+  version: 0.3.0
 description: Builds a portable, evidence-backed profile of the user through a guided interview, saved as profile.md — a self-describing Markdown file that any AI can read to tailor its advice to the user's real goals, constraints and preferences. Every claim cites the user's own words; inferences stay labeled; personality-test results are recorded as preference references with scores and behavioral evidence, never as diagnoses. Use when the user says "get to know me", "build my profile", "update my profile", "interview me", "about me file", or asks for planning or advice that should fit their context. 觸發：了解我、認識我、訪談我、幫我建檔、自我探索、更新我的檔案、把我研究一下、先讀我的檔案。
 ---
 
@@ -91,8 +92,8 @@ L2  特定主題深挖   → 只在有具體任務要解時做，由任務拉動
 
 使用者要社群經營、變現、適合什麼工作這類規劃時，不要只給通用建議，走這個流程：
 
-1. **讀檔**：先讀判讀摘要、資產與變現區（第 5 區）、能力與證據、硬限制；有 MBTI 結果時一併讀第 8 區。
-2. **配對**：把「技能（熟練度＋證據）× 受眾需求 × 現有渠道資產」交叉，找出能賣的交集。MBTI 只決定**用什麼方式賣**（露臉直播或幕後文字、實作教學或觀念分析、邏輯說服或故事共鳴、固定排程或靈感型發布），不決定什麼技能值錢。
+1. **讀檔**：先讀判讀摘要、資產與變現區（第 5 區）、能力與證據、硬限制；有 MBTI 結果時一併讀第 8 區和其中的對 AI 建議用途。
+2. **配對**：把「技能（熟練度＋證據）× 受眾需求 × 現有渠道資產」交叉，找出能賣的交集。MBTI 只用來調整**做事和呈現方式**（露臉直播或幕後文字、實作教學或觀念分析、邏輯說服或故事共鳴、固定排程或靈感型發布）；判斷職業或市場方向時可當作參考之一，但須搭配技能、資產、受眾證據，不能當唯一依據。
 3. **給 2–3 條路徑**：每條寫清賣什麼、賣給誰、走哪個渠道、定價依據、要投入的時間與錢、主要風險。
 4. **缺口先問**：受眾、定價、過去收入、渠道數據缺了會影響判斷的，先標 `?` 問使用者，不要自己假設市場。
 5. **不賣清單與硬限制是硬邊界**：路徑撞到就剔除，不要繞過去包裝。
@@ -118,7 +119,7 @@ L2  特定主題深挖   → 只在有具體任務要解時做，由任務拉動
 - `references/schema.md` — 區塊與欄位定義、信心標記、完整度算法、過期與清理規則
 - `references/evidence.md` — 證據制本體：編號、防撞、推論對帳、寫檔前自檢。**寫檔前必讀**
 - `references/interview.md` — 提問腳本、追問規則、修正型問法、滾動補答
-- `references/mbti.md` — MBTI（OEJTS）施測流程、計分公式、記錄與防腦補規則
+- `references/mbti.md` — 唯一 MBTI 工具的施測、續答、計分、研究報告和防腦補規則
 - `references/handoff.md` — 把檔案交給其他 AI、打包搬移、副本裁決
 - `assets/profile.template.md` — 完整版模板
 - `assets/profile.lite.template.md` — 精簡版模板
